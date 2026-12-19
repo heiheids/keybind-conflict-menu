@@ -1,0 +1,1 @@
+allprojects { afterEvaluate { sourceSets.main.java.srcDir '../_probe/26.4.1-Fabric'; sourceSets.main.java.exclude { it.file.absolutePath.replace('\\','/').endsWith('/src/main/java/com/heishan/keybindconflict/KeybindConflictMenu.java') } } }

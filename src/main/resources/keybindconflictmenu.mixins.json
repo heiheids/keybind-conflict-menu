@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.heishan.keybindconflict.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "GlobalKeys", "GlobalKeyMixin", "KeyMappingMixin",
+    "KeyMappingAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,29 @@
+modLoader = "javafml"
+loaderVersion = "${loader_version_range}"
+license = "MIT"
+
+[[mods]]
+modId = "${mod_id}"
+version = "${mod_version}"
+displayName = "Keybind Conflict Menu"
+authors = "黑山大叔 | Bilibili: https://space.bilibili.com/19428259 | GitHub: https://github.com/heiheids"
+description = '''Shows a chooser when multiple mods or vanilla actions share one keybind. Scroll or click an item, then press Enter or the same key again to run it.'''
+iconFile = "assets/keybindconflictmenu/icon.png"
+
+# Client-only mixin: intercept key mapping activation to show the conflict menu.
+[[mixins]]
+config = "keybindconflictmenu.mixins.json"
+
+[[dependencies.${mod_id}]]
+modId = "neoforge"
+type = "required"
+versionRange = "${neo_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "minecraft"
+type = "required"
+versionRange = "${minecraft_version_range}"
+ordering = "NONE"
+side = "BOTH"

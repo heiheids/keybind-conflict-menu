@@ -1,0 +1,13 @@
+{
+  "keybindconflictmenu.title": "快捷键冲突",
+  "keybindconflictmenu.subtitle": "以下功能共用快捷键 %s",
+  "keybindconflictmenu.hint": "滚轮选择 · 回车或再次按该键执行 · 点击菜单项直接启动 · ESC 取消",
+  "keybindconflictmenu.category": "分类：%s",
+  "keybindconflictmenu.categoryWithMod": "分类：%s · 模组：%s",
+  "keybindconflictmenu.vanillaMod": "原版（Minecraft）",
+  "keybindconflictmenu.moreAbove": "▲ 上方还有 %s 项",
+  "keybindconflictmenu.moreBelow": "▼ 下方还有 %s 项",
+  "keybindconflictmenu.disabled": "快捷键冲突菜单已禁用",
+  "keybindconflictmenu.empty": "没有可执行的快捷键功能",
+  "keybindconflictmenu.friendsUnavailable": "当前游戏模式下原版好友列表不可用。"
+}

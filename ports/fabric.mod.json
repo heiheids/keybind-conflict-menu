@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1, "id": "keybindconflictmenu", "version": "${version}",
+  "name": "Keybind Conflict Menu", "authors": ["黑山大叔"],
+  "contact": {"homepage":"https://space.bilibili.com/19428259", "sources":"https://github.com/heiheids"},
+  "license": "MIT", "icon": "assets/keybindconflictmenu/icon.png", "environment": "client",
+  "entrypoints": {"client":["com.heishan.keybindconflict.KeybindConflictMenu"]},
+  "mixins": ["keybindconflictmenu.mixins.json"],
+  "depends": {"minecraft":"${mc}","fabricloader":">=0.20.1","fabric-api":"*","java":">=25"}
+}

@@ -1,0 +1,13 @@
+{
+  "keybindconflictmenu.title": "Keybind Conflict",
+  "keybindconflictmenu.subtitle": "These actions share the key %s",
+  "keybindconflictmenu.hint": "Scroll to choose · Enter or press the key again to run · Click an item to run · ESC to cancel",
+  "keybindconflictmenu.category": "Category: %s",
+  "keybindconflictmenu.categoryWithMod": "Category: %s · Mod: %s",
+  "keybindconflictmenu.vanillaMod": "Minecraft (vanilla)",
+  "keybindconflictmenu.moreAbove": "▲ %s more above",
+  "keybindconflictmenu.moreBelow": "▼ %s more below",
+  "keybindconflictmenu.disabled": "Keybind Conflict Menu is disabled",
+  "keybindconflictmenu.friendsUnavailable": "The Friends list is unavailable in this game mode.",
+  "keybindconflictmenu.empty": "No executable keybind action"
+}
