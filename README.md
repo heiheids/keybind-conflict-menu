@@ -1,6 +1,6 @@
 # 快捷键冲突菜单 · Keybind Conflict Menu
 
-[下载模组 / Download](https://github.com/heiheids/keybind-conflict-menu/releases/latest) · [作者：黑山大叔](https://space.bilibili.com/19428259) · [MIT](LICENSE)
+[下载模组 / Download](https://github.com/heiheids/keybind-conflict-menu/releases/latest) · [作者：黑山大叔](https://space.bilibili.com/19428259) · [MIT](LICENSE) · [完整中英文程序说明 / Full Bilingual Guide](PROGRAM_GUIDE.md)
 
 多个模组或原版功能绑定同一按键时，先弹出带图标的菜单，再执行你选中的功能。没有冲突的按键照常使用。
 
