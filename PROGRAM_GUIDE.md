@@ -39,11 +39,13 @@ Minecraft 中多个模组或原版功能可能绑定到同一个按键，原版�
 
 | Minecraft | 加载器 / 依赖 | 模组版本 | 必需的 Java |
 |---|---|---|---|
-| 1.21.1 | NeoForge 21.1.266 | 0.1.2 | 21 |
-| 26.4 | NeoForge 26.4.0.0-beta | 0.1.1 | 25 |
-| 26.4 | Fabric Loader 0.20.1 + Fabric API 0.169.2+26.4 | 0.1.2 | 25 |
-| 26.4.1 | NeoForge 26.4.1.3-beta | 0.1.2 | 25 |
-| 26.4.1 | Fabric Loader 0.20.1 + Fabric API 0.170.0+26.4.1 | 0.1.3 | 25 |
+| 1.21.1 | NeoForge 21.1.266 | 0.1.4 | 21 |
+| 26.4 | NeoForge 26.4.0.0-beta | 0.1.4 | 25 |
+| 26.4 | Fabric Loader 0.20.1 + Fabric API 0.169.2+26.4 | 0.1.4 | 25 |
+| 26.4.1 | NeoForge 26.4.1.3-beta | 0.1.4 | 25 |
+| 26.4.1 | Fabric Loader 0.20.1 + Fabric API 0.170.0+26.4.1 | 0.1.4 | 25 |
+
+0.1.4 的所有版本都放行鼠标操作、W/A/S/D、左右 Shift、左右 Ctrl 和空格。它们即使冲突也不触发菜单；已打开的菜单仍支持滚轮和点击。
 
 26.4.1 Fabric 的 0.1.3 版支持投影主菜单的单键松开操作。例如它和 SwiftMap 世界地图共用 M 时，轻按并松开 M 后选择；M+C 等组合键仍由 MaLiLib 处理。改键后按实际绑定识别，无需安装额外依赖。
 
@@ -204,11 +206,13 @@ The mod only affects client input. It does not modify world data and does not ne
 
 | Minecraft | Loader / Dependency | Mod Version | Required Java |
 |---|---|---|---|
-| 1.21.1 | NeoForge 21.1.266 | 0.1.2 | 21 |
-| 26.4 | NeoForge 26.4.0.0-beta | 0.1.1 | 25 |
-| 26.4 | Fabric Loader 0.20.1 + Fabric API 0.169.2+26.4 | 0.1.2 | 25 |
-| 26.4.1 | NeoForge 26.4.1.3-beta | 0.1.2 | 25 |
-| 26.4.1 | Fabric Loader 0.20.1 + Fabric API 0.170.0+26.4.1 | 0.1.3 | 25 |
+| 1.21.1 | NeoForge 21.1.266 | 0.1.4 | 21 |
+| 26.4 | NeoForge 26.4.0.0-beta | 0.1.4 | 25 |
+| 26.4 | Fabric Loader 0.20.1 + Fabric API 0.169.2+26.4 | 0.1.4 | 25 |
+| 26.4.1 | NeoForge 26.4.1.3-beta | 0.1.4 | 25 |
+| 26.4.1 | Fabric Loader 0.20.1 + Fabric API 0.170.0+26.4.1 | 0.1.4 | 25 |
+
+All 0.1.4 builds pass through mouse input, W/A/S/D, either Shift, either Ctrl and Space. Even when shared, these inputs never open the chooser. Clicking and scrolling still work in an open menu.
 
 Version 0.1.3 for 26.4.1 Fabric supports Litematica's single-key, release-triggered main menu. If SwiftMap shares M, tap and release M to choose. MaLiLib still handles chords such as M+C. The chooser respects rebinding and requires no additional dependencies.
 

@@ -14,17 +14,17 @@ Install **one** matching release JAR in the client's `mods` folder. Remove older
 
 | Minecraft | Loader tested / 测试环境 | Mod | Java |
 | --- | --- | --- | --- |
-| 1.21.1 | NeoForge 21.1.266 | 0.1.2 | 21 |
-| 26.4 | NeoForge 26.4.0.0-beta | 0.1.1 | 25 |
-| 26.4 | Fabric Loader 0.20.1 + API 0.169.2 | 0.1.2 | 25 |
-| 26.4.1 | NeoForge 26.4.1.3-beta | 0.1.2 | 25 |
-| 26.4.1 | Fabric Loader 0.20.1 + API 0.170.0 | 0.1.3 | 25 |
+| 1.21.1 | NeoForge 21.1.266 | 0.1.4 | 21 |
+| 26.4 | NeoForge 26.4.0.0-beta | 0.1.4 | 25 |
+| 26.4 | Fabric Loader 0.20.1 + API 0.169.2 | 0.1.4 | 25 |
+| 26.4.1 | NeoForge 26.4.1.3-beta | 0.1.4 | 25 |
+| 26.4.1 | Fabric Loader 0.20.1 + API 0.170.0 | 0.1.4 | 25 |
 
 ## 操作 / Controls
 
-**26.4.1 Fabric · 0.1.3**：SwiftMap 世界地图与投影主菜单共用 M 时，松开 M 后选择；按住 M 再按 C 仍可打开投影设置。投影主菜单需保留单键、松开触发。
+**0.1.4 全版本**：鼠标操作、W/A/S/D、左右 Shift、左右 Ctrl 和空格不会触发菜单。菜单打开后仍可滚轮选择、点击确认。仅 26.4.1 Fabric 额外支持 SwiftMap 和投影主菜单共用 M 时松键选择，M+C 仍打开投影设置。
 
-**26.4.1 Fabric · 0.1.3**: If SwiftMap and the Litematica main menu share M, release M to choose. M+C still opens Litematica settings. Keep the main menu on a single key triggered on release.
+**All 0.1.4 builds**: Mouse input, W/A/S/D, either Shift, either Ctrl and Space never open the chooser. Scrolling and clicking still work inside it. On 26.4.1 Fabric only, release M to choose between SwiftMap and Litematica; M+C still opens Litematica settings.
 
 - 进入世界后按冲突键，滚轮或 ↑ ↓ 选择。按原键或 Enter 确认，也可直接左键点击。Esc 取消。
 - In game, press a shared key. Scroll or use ↑ ↓, then press the same key or Enter. Left-click to run directly. Esc cancels.

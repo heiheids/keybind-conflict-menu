@@ -33,6 +33,7 @@ public class Smoke {
     if(stage==0 && (s instanceof TitleScreen || s instanceof AccessibilityOnboardingScreen)){stage++; CreateWorldScreen.openFresh(mc,mc::stop);}
     else if(stage==1 && s instanceof CreateWorldScreen){stage++;var m=CreateWorldScreen.class.getDeclaredMethod("onCreate");m.setAccessible(true);m.invoke(s);}
     else if(stage==2 && mc.player!=null && s==null){
+      InputSmoke.verify(mc, Type.KEYBOARD, () -> mc.gui.screen() != null);
       bind("key.betterbamboocane.open_settings",KEY_O);
       bind("key.betterbamboocane.toggle_features",KEY_J);
       bind("key.moreswitchtracker.open_settings",KEY_J);

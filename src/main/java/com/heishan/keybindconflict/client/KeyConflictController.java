@@ -44,6 +44,7 @@ public final class KeyConflictController {
     }
 
     static boolean handleKeyClick(InputConstants.Key key, boolean ctrl, ConflictEntry extra) {
+        if (!TriggerPolicy.allows(key)) return false;
         try {
             Minecraft mc = Minecraft.getInstance();
             if (mc == null || mc.gui == null || mc.player == null || mc.level == null || key == null) {

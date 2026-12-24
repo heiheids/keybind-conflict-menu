@@ -1,6 +1,10 @@
 def legacy(n,s):
     s=s.replace('FMLEnvironment.getDist()', 'FMLEnvironment.dist').replace('mc.gui.screen()', 'mc.screen').replace('mc.setScreenAndShow(', 'mc.setScreen(')
     if n=='GlobalKeyMixin':return read(p/'LegacyKeys.java')
+    if n=='TriggerPolicy':
+        # GLFW reports named keys as KEYSYM; unrelated raw scancodes retain their own namespace.
+        return s.replace('key.getType() != Type.KEYBOARD) return false;',
+                         'key.getType() == Type.MOUSE) return false;\n        if (key.getType() != Type.KEYSYM) return true;')
     if n=='KeyConflictController':
         s=s.replace('import com.heishan.keybindconflict.mixin.GlobalKeys;','').replace('e.mapping().getCategory().id().toString()', 'e.mapping().getCategory()')
         s=section(s,'            if (mapping.getCategory() ==','            String modId =','')

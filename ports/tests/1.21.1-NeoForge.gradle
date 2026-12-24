@@ -1,1 +1,1 @@
-allprojects { afterEvaluate { sourceSets.main.java.srcDir '../_probe/1.21.1-NeoForge' } }
+allprojects { afterEvaluate { sourceSets.main.java.srcDirs '../ports/tests/1.21.1-NeoForge', '../ports/tests/common' } }

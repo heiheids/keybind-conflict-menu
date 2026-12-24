@@ -2,8 +2,9 @@ from pathlib import Path
 import sys,re,shutil
 root=Path(__file__).resolve().parent.parent
 v=sys.argv[1]; mc,loader=v.split('-'); fabric=loader=='Fabric'; old=mc=='1.21.1'
-p=root/'ports'; target=root/v; lite=v=='26.4.1-Fabric'; version='0.1.3' if lite else '0.1.2'
+p=root/'ports'; target=root/v; lite=v=='26.4.1-Fabric'
 def read(f):return Path(f).read_text(encoding='utf-8-sig')
+version=re.search(r'^mod_version=(\d+\.\d+\.\d+)$',read(root/'gradle.properties'),re.M)[1]
 def put(f,s):
     dest=target/f;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(s,encoding='utf-8')
 def section(s,a,b,x):return s[:s.index(a)]+x+s[s.index(b,s.index(a)):]
@@ -21,7 +22,7 @@ if fabric:
 else:
     neo='21.1.266' if old else '26.4.1.3-beta'
     put('settings.gradle',read(root/'settings.gradle').replace('26.4',mc))
-    gradle=read(root/'build.gradle');props=read(root/'gradle.properties').replace('0.1.1',version).replace('26.4.0.0-beta','NEO').replace('26.4',mc).replace('NEO',neo)
+    gradle=read(root/'build.gradle');props=read(root/'gradle.properties').replace('26.4.0.0-beta','NEO').replace('26.4',mc).replace('NEO',neo)
     meta=Path('src/main/templates/META-INF/neoforge.mods.toml');toml=read(root/meta)
     if old:
         gradle=gradle.replace('25','21');props=props.replace('[13,)','[4,)');toml=toml.replace('iconFile','logoFile')

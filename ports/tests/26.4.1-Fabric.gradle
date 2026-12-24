@@ -8,7 +8,7 @@ allprojects {
         }
     }
     afterEvaluate {
-        sourceSets.main.java.srcDir '../ports/tests/26.4.1-Fabric'
+        sourceSets.main.java.srcDirs '../ports/tests/26.4.1-Fabric', '../ports/tests/common'
         sourceSets.main.java.exclude { it.file.absolutePath.replace('\\','/').endsWith('/src/main/java/com/heishan/keybindconflict/KeybindConflictMenu.java') }
     }
 }
