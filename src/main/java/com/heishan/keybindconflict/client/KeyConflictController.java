@@ -40,6 +40,10 @@ public final class KeyConflictController {
     }
 
     public static boolean handleKeyClick(InputConstants.Key key, boolean ctrl) {
+        return handleKeyClick(key, ctrl, null);
+    }
+
+    static boolean handleKeyClick(InputConstants.Key key, boolean ctrl, ConflictEntry extra) {
         try {
             Minecraft mc = Minecraft.getInstance();
             if (mc == null || mc.gui == null || mc.player == null || mc.level == null || key == null) {
@@ -54,11 +58,13 @@ public final class KeyConflictController {
                 return false;
             }
             List<ConflictEntry> entries = collect(key, config);
+            if (entries.isEmpty()) return false;
+            if (extra != null) entries.add(extra);
             if (entries.size() < 2) {
                 return false;
             }
             for (ConflictEntry entry : entries) {
-                entry.mapping().setDown(false);
+                if (entry.mapping() != null) entry.mapping().setDown(false);
             }
             Screen previous = mc.gui.screen();
             ConflictMenuScreen menu = new ConflictMenuScreen(key, entries, previous, ctrl);
@@ -111,7 +117,7 @@ public final class KeyConflictController {
     }
 
     /** 关闭菜单并（若有选定项）只对该项补发一次按键。 */
-    public static void finish(ConflictMenuScreen menu, KeyMapping chosen) {
+    public static void finish(ConflictMenuScreen menu, ConflictEntry entry) {
         try {
             Minecraft mc = Minecraft.getInstance();
             if (mc == null) {
@@ -119,9 +125,12 @@ public final class KeyConflictController {
             }
             Screen previous = menu.previousScreen();
             mc.setScreenAndShow(previous);
-            if (chosen == null) {
+            if (entry == null) return;
+            if (entry.action() != null) {
+                entry.action().run();
                 return;
             }
+            KeyMapping chosen = entry.mapping();
             if (chosen == mc.options.keyFriends) {
                 boolean opened = ((GlobalKeys)(Object)mc).conflict$friends();
                 KeybindConflictMenu.LOG.debug("Vanilla friends action accepted: {}", opened);

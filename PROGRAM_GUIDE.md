@@ -43,7 +43,9 @@ Minecraft 中多个模组或原版功能可能绑定到同一个按键，原版�
 | 26.4 | NeoForge 26.4.0.0-beta | 0.1.1 | 25 |
 | 26.4 | Fabric Loader 0.20.1 + Fabric API 0.169.2+26.4 | 0.1.2 | 25 |
 | 26.4.1 | NeoForge 26.4.1.3-beta | 0.1.2 | 25 |
-| 26.4.1 | Fabric Loader 0.20.1 + Fabric API 0.170.0+26.4.1 | 0.1.2 | 25 |
+| 26.4.1 | Fabric Loader 0.20.1 + Fabric API 0.170.0+26.4.1 | 0.1.3 | 25 |
+
+26.4.1 Fabric 的 0.1.3 版支持投影主菜单的单键松开操作。例如它和 SwiftMap 世界地图共用 M 时，轻按并松开 M 后选择；M+C 等组合键仍由 MaLiLib 处理。改键后按实际绑定识别，无需安装额外依赖。
 
 每个游戏实例只需安装对应版本的一个模组 JAR。Fabric 版本需要同时安装 Fabric API。不要把多个版本的 JAR 放进同一个实例。
 
@@ -206,7 +208,9 @@ The mod only affects client input. It does not modify world data and does not ne
 | 26.4 | NeoForge 26.4.0.0-beta | 0.1.1 | 25 |
 | 26.4 | Fabric Loader 0.20.1 + Fabric API 0.169.2+26.4 | 0.1.2 | 25 |
 | 26.4.1 | NeoForge 26.4.1.3-beta | 0.1.2 | 25 |
-| 26.4.1 | Fabric Loader 0.20.1 + Fabric API 0.170.0+26.4.1 | 0.1.2 | 25 |
+| 26.4.1 | Fabric Loader 0.20.1 + Fabric API 0.170.0+26.4.1 | 0.1.3 | 25 |
+
+Version 0.1.3 for 26.4.1 Fabric supports Litematica's single-key, release-triggered main menu. If SwiftMap shares M, tap and release M to choose. MaLiLib still handles chords such as M+C. The chooser respects rebinding and requires no additional dependencies.
 
 Install exactly one matching JAR per game instance. Fabric builds also require Fabric API. Do not place several versions in the same instance.
 

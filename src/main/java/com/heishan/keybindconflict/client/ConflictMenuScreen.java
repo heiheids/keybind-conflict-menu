@@ -90,7 +90,7 @@ public final class ConflictMenuScreen extends Screen {
         gfx.fill(panelLeft, panelTop, panelLeft + panelWidth, panelTop + panelHeight, 0xEE1E1E1E);
         gfx.centeredText(this.font, this.title, this.width / 2, panelTop + 8, 0xFFFFFFFF);
 
-        String keyName = entries.isEmpty() ? "" : entries.get(0).mapping().getTranslatedKeyMessage().getString();
+        String keyName = triggerKey.getDisplayName().getString();
         Component subtitle = Component.literal(Localization.tr("keybindconflictmenu.subtitle", keyName));
         gfx.centeredText(this.font, subtitle, this.width / 2, panelTop + 22, 0xFFB8B8B8);
 
@@ -107,7 +107,8 @@ public final class ConflictMenuScreen extends Screen {
             KeyMapping mapping = entry.mapping();
             icons.draw(gfx, entry.modId(), listLeft + 4, y + 3);
             int space = Math.max(1, listWidth - 34);
-            String action = Component.translatable(mapping.getName()).getString();
+            String action = mapping == null ? Localization.tr(entry.labelKey())
+                    : Component.translatable(mapping.getName()).getString();
             gfx.text(this.font, font.plainSubstrByWidth(action, space), listLeft + 25, y + 3, 0xFFFFFFFF);
             gfx.text(this.font, font.plainSubstrByWidth(metaText(entry), space), listLeft + 25, y + 13, 0xFFB0B0B0);
         }
@@ -118,6 +119,7 @@ public final class ConflictMenuScreen extends Screen {
     }
 
     private String metaText(ConflictEntry entry) {
+        if (entry.mapping() == null) return icons.name(entry.modId());
         String category = entry.mapping().getCategory().label().getString();
         if (entry.isVanilla()) {
             return Localization.tr("keybindconflictmenu.vanillaMod");
@@ -255,10 +257,10 @@ public final class ConflictMenuScreen extends Screen {
             return;
         }
         finished = true;
-        KeyConflictController.finish(this, entries.get(index).mapping());
+        KeyConflictController.finish(this, entries.get(index));
     }
 
-    private void closeWith(KeyMapping chosen) {
+    private void closeWith(ConflictEntry chosen) {
         if (finished) {
             return;
         }

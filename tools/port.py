@@ -2,7 +2,7 @@ from pathlib import Path
 import sys,re,shutil
 root=Path(__file__).resolve().parent.parent
 v=sys.argv[1]; mc,loader=v.split('-'); fabric=loader=='Fabric'; old=mc=='1.21.1'
-p=root/'ports'; target=root/v; version='0.1.2'
+p=root/'ports'; target=root/v; lite=v=='26.4.1-Fabric'; version='0.1.3' if lite else '0.1.2'
 def read(f):return Path(f).read_text(encoding='utf-8-sig')
 def put(f,s):
     dest=target/f;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(s,encoding='utf-8')
@@ -27,6 +27,9 @@ else:
         gradle=gradle.replace('25','21');props=props.replace('[13,)','[4,)');toml=toml.replace('iconFile','logoFile')
         mix=mix.replace('JAVA_25','JAVA_21').replace('"GlobalKeys", ','')
     put('build.gradle',gradle);put('gradle.properties',props);put(meta,toml)
+if lite:
+    mix=mix.replace('"KeyMappingAccessor"','"KeyMappingAccessor", "LitematicaCallbackMixin"')
+    shutil.copytree(p/'litematica',target/src,dirs_exist_ok=True)
 put(res/'keybindconflictmenu.mixins.json',mix)
 if old:exec(compile(read(p/'legacy.py'),'legacy.py','exec'))
 for f in (root/src).rglob('*.java'):
@@ -36,6 +39,13 @@ for f in (root/src).rglob('*.java'):
         if n=='KeybindConflictMenu':s=read(p/'FabricEntry.java')
         if n=='ConfigStore':s=s.replace('net.neoforged.fml.loading.FMLPaths','net.fabricmc.loader.api.FabricLoader').replace('FMLPaths.CONFIGDIR.get()','FabricLoader.getInstance().getConfigDir()')
         if n=='KeyConflictController':s=section(s,'if (mapping != null && (mapping ==','result.add(mapping);','if (mapping != null && mapping.matches(key)) {\n                    ')
+        if lite and n=='KeyConflictController':
+            marker='if (extra != null) entries.add(extra);'
+            assert s.count(marker)==1
+            s=s.replace(marker, marker+'\n            else if (LitematicaBridge.defer(key, ctrl, entries)) return true;')
+            tick='public static void onClientTick() {'
+            assert s.count(tick)==1
+            s=s.replace(tick, tick+'\n        LitematicaBridge.tick();')
         if n=='ModIcons':
             s=s.replace('net.neoforged.fml.ModList','net.fabricmc.loader.api.FabricLoader').replace('ModList.get()','FabricLoader.getInstance()').replace('mods.isLoaded','mods.isModLoaded')
             s=section(s,'            var info =','                int w =','''            var container = FabricLoader.getInstance().getModContainer(mod).orElseThrow();

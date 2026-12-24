@@ -26,9 +26,11 @@ public class Smoke {
    System.out.println("TEST stage="+stage+" screen="+s);
    try {
     if(ticks>1600){mc.stop();return;}
+    if(stage>=20){MapSmoke.tick(mc,s);return;}
     if(stage==0 && (s instanceof TitleScreen || s instanceof AccessibilityOnboardingScreen)){stage++; CreateWorldScreen.openFresh(mc,mc::stop);}
     else if(stage==1 && s instanceof CreateWorldScreen){stage++;var m=CreateWorldScreen.class.getDeclaredMethod("onCreate");m.setAccessible(true);m.invoke(s);}
     else if(stage==2 && mc.player!=null && s==null){
+      if(System.getenv("KCM_TEST_MODS")!=null){stage=20;MapSmoke.tick(mc,s);return;}
       bind("key.betterbamboocane.open_settings",KEY_O);
       bind("key.betterbamboocane.toggle_features",KEY_J);
       bind("key.moreswitchtracker.open_settings",KEY_J);

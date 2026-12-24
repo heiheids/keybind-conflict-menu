@@ -1,5 +1,6 @@
 {
   "keybindconflictmenu.title": "快捷键冲突",
+  "keybindconflictmenu.litematicaMenu": "打开投影主菜单",
   "keybindconflictmenu.subtitle": "以下功能共用快捷键 %s",
   "keybindconflictmenu.hint": "滚轮选择 · 回车或再次按该键执行 · 点击菜单项直接启动 · ESC 取消",
   "keybindconflictmenu.category": "分类：%s",

@@ -1,5 +1,6 @@
 {
   "keybindconflictmenu.title": "Keybind Conflict",
+  "keybindconflictmenu.litematicaMenu": "Open Litematica main menu",
   "keybindconflictmenu.subtitle": "These actions share the key %s",
   "keybindconflictmenu.hint": "Scroll to choose · Enter or press the key again to run · Click an item to run · ESC to cancel",
   "keybindconflictmenu.category": "Category: %s",

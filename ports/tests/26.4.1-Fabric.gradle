@@ -1,1 +1,14 @@
-allprojects { afterEvaluate { sourceSets.main.java.srcDir '../_probe/26.4.1-Fabric'; sourceSets.main.java.exclude { it.file.absolutePath.replace('\\','/').endsWith('/src/main/java/com/heishan/keybindconflict/KeybindConflictMenu.java') } } }
+allprojects {
+    pluginManager.withPlugin('fabric-loom') {
+        def mods = System.getenv('KCM_TEST_MODS')
+        if (mods) {
+            dependencies.add('modLocalRuntime', fileTree(mods) {
+                include 'malilib-*.jar', 'litematica-*.jar', 'SwiftMap-*.jar'
+            })
+        }
+    }
+    afterEvaluate {
+        sourceSets.main.java.srcDir '../ports/tests/26.4.1-Fabric'
+        sourceSets.main.java.exclude { it.file.absolutePath.replace('\\','/').endsWith('/src/main/java/com/heishan/keybindconflict/KeybindConflictMenu.java') }
+    }
+}
